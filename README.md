@@ -33,6 +33,7 @@ is as easy as sending a text message to your client!
     - [Invoices](#create-invoices): Reconciled receivables (dynamic Pix QR Codes)
     - [DynamicBrcode](#create-dynamicbrcodes): Simplified reconciled receivables (dynamic Pix QR Codes)
     - [Deposits](#query-deposits): Other cash-ins (static Pix QR Codes, DynamicBrcodes, manual Pix, etc)
+    - [FixedInvestments](#create-fixedinvestments): Apply your balance in a CDI-indexed digital fixed income product
     - [Boletos](#create-boletos): Boleto receivables
     - [BoletoHolmes](#investigate-a-boleto): Boleto receivables investigator
     - [BrcodePayments](#pay-a-br-code): Pay Pix QR Codes
@@ -1889,6 +1890,138 @@ foreach (StarkBank.VerifiedTransfer transfer in transfers)
 {
     Console.WriteLine(transfer);
 }
+```
+
+## Create FixedInvestments
+
+You can apply your account balance in a CDI-indexed digital fixed income product by creating FixedInvestments.
+Investments can only be created on business days, from 10 AM to 4 PM, Brasília time (GMT-3), and the minimum amount is R$ 1,000.00.
+
+```c#
+using System;
+using System.Collections.Generic;
+
+List<StarkBank.FixedInvestment> investments = StarkBank.FixedInvestment.Create(
+    new List<StarkBank.FixedInvestment>() {
+        new StarkBank.FixedInvestment(
+            amount: 100000,
+            type: "deposit",
+            tags: new List<string> { "reserve" }
+        )
+    }
+);
+
+foreach (StarkBank.FixedInvestment investment in investments)
+{
+    Console.WriteLine(investment);
+}
+```
+
+## Query FixedInvestments
+
+You can query multiple FixedInvestments according to filters:
+
+```c#
+using System;
+using System.Collections.Generic;
+
+IEnumerable<StarkBank.FixedInvestment> investments = StarkBank.FixedInvestment.Query(
+    after: new DateTime(2026, 11, 1),
+    before: new DateTime(2026, 11, 30),
+    status: new List<string> { "active", "voided" },
+    limit: 10
+);
+
+foreach (StarkBank.FixedInvestment investment in investments)
+{
+    Console.WriteLine(investment);
+}
+```
+
+## Get a FixedInvestment
+
+After its creation, information on a FixedInvestment may be retrieved by its id:
+
+```c#
+using System;
+
+StarkBank.FixedInvestment investment = StarkBank.FixedInvestment.Get("5747122364219392");
+
+Console.WriteLine(investment);
+```
+
+## Withdraw from FixedInvestments
+
+You can withdraw from one or more FixedInvestments by setting the amount that remains in each of them. The difference is withdrawn.
+Send 0 to withdraw everything. A partial withdrawal must withdraw at least R$ 1,000.00 and leave at least R$ 1,000.00 in the investment.
+
+```c#
+using System;
+using System.Collections.Generic;
+
+List<StarkBank.FixedInvestment> investments = StarkBank.FixedInvestment.Patch(
+    new List<Dictionary<string, object>>() {
+        new Dictionary<string, object> {
+            { "id", "5747122364219392" },
+            { "amount", 500000 }
+        },
+        new Dictionary<string, object> {
+            { "id", "4876029183098880" },
+            { "amount", 0 }
+        }
+    }
+);
+
+foreach (StarkBank.FixedInvestment investment in investments)
+{
+    Console.WriteLine(investment);
+}
+```
+
+## Get the FixedInvestment position
+
+You can get the consolidated position of your FixedInvestments between two dates. Both "after" and "before" are required:
+
+```c#
+using System;
+
+StarkBank.FixedInvestmentPosition position = StarkBank.FixedInvestment.Position(
+    after: new DateTime(2026, 11, 26),
+    before: new DateTime(2027, 11, 26)
+);
+
+Console.WriteLine(position);
+```
+
+## Query FixedInvestment logs
+
+Logs are pretty important to understand the life cycle of a FixedInvestment:
+
+```c#
+using System;
+using System.Collections.Generic;
+
+IEnumerable<StarkBank.FixedInvestment.Log> logs = StarkBank.FixedInvestment.Log.Query(
+    investmentIds: new List<string> { "5747122364219392" },
+    limit: 10
+);
+
+foreach (StarkBank.FixedInvestment.Log log in logs)
+{
+    Console.WriteLine(log);
+}
+```
+
+## Get a FixedInvestment log
+
+You can get a single FixedInvestment log by its id:
+
+```c#
+using System;
+
+StarkBank.FixedInvestment.Log log = StarkBank.FixedInvestment.Log.Get("5188438454173696");
+
+Console.WriteLine(log);
 ```
 
 ## Preview payment information before executing the payment
