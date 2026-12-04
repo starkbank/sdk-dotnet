@@ -16,7 +16,6 @@ namespace StarkBank
     /// <list>
     ///     <item>Amount [long integer]: transfer value in cents. ex: 1234 (= R$ 12.34)</item>
     ///     <item>AccountID [string]: receiver's VerifiedAccount ID. ex: "5656565656565656"</item>
-    ///     <item>AccountType [string, default "checking"]: receiver bank account type. This parameter only has effect on Pix Transfers. ex: "checking", "savings", "salary" or "payment"</item>
     ///     <item>ExternalID [string, default null]: url safe string that must be unique among all your transfers. Duplicated externalIds will cause failures. By default, this parameter will block any transfer that repeats amount and receiver information on the same date. ex: "my-internal-id-123456"</item>
     ///     <item>Scheduled [DateTime, default now]: date or datetime when the transfer will be processed. May be pushed to next business day if necessary. ex: new DateTime(2020, 11, 12, 0, 14, 22, 0)</item>
     ///     <item>Description [string, default null]: optional description to override default description to be shown in the bank statement. ex: "Payment for service #1234"</item>
@@ -24,6 +23,7 @@ namespace StarkBank
     ///     <item>Tags [list of strings, default []]: list of strings for reference when searching for verified transfers. ex: ["employees", "monthly"]</item>
     ///     <item>Rules [list of StarkBank.Transfer.Rule objects, default null]: list of Transfer.Rule objects for modifying transfer behaviour. ex: [new StarkBank.Transfer.Rule("resendingLimit", 5)]</item>
     ///     <item>ID [string]: unique id returned when the VerifiedTransfer is created. ex: "5656565656565656"</item>
+    ///     <item>AccountType [string]: receiver bank account type, returned by the API. ex: "checking", "savings", "salary" or "payment"</item>
     ///     <item>Fee [integer]: fee charged when the transfer is created. ex: 200 (= R$ 2.00)</item>
     ///     <item>Status [string]: current verified transfer status. ex: "created", "processing", "success" or "failed"</item>
     ///     <item>TransactionIds [list of strings]: ledger transaction ids linked to this transfer (if there are two, second is the chargeback). ex: ["19827356981273"]</item>
@@ -65,7 +65,6 @@ namespace StarkBank
         /// <br/>
         /// Parameters (optional):
         /// <list>
-        ///     <item>accountType [string, default "checking"]: receiver bank account type. This parameter only has effect on Pix Transfers. ex: "checking", "savings", "salary" or "payment"</item>
         ///     <item>externalId [string, default null]: url safe string that must be unique among all your transfers. Duplicated externalIds will cause failures. By default, this parameter will block any transfer that repeats amount and receiver information on the same date. ex: "my-internal-id-123456"</item>
         ///     <item>scheduled [DateTime, default now]: date or datetime when the transfer will be processed. May be pushed to next business day if necessary. ex: new DateTime(2020, 11, 12, 0, 14, 22, 0)</item>
         ///     <item>description [string, default null]: optional description to override default description to be shown in the bank statement. ex: "Payment for service #1234"</item>
@@ -86,7 +85,7 @@ namespace StarkBank
         /// </list>
         /// </summary>
         public VerifiedTransfer(
-            long amount, string accountId, string accountType = null, string externalId = null,
+            long amount, string accountId, string externalId = null,
             DateTime? scheduled = null, string description = null, string displayDescription = null,
             List<string> tags = null, List<Transfer.Rule> rules = null, string id = null, int? fee = null,
             string status = null, List<string> transactionIds = null, Dictionary<string, object> metadata = null,
@@ -95,7 +94,6 @@ namespace StarkBank
         {
             Amount = amount;
             AccountID = accountId;
-            AccountType = accountType;
             ExternalID = externalId;
             Scheduled = scheduled;
             Description = description;
@@ -108,6 +106,20 @@ namespace StarkBank
             Metadata = metadata;
             Created = created;
             Updated = updated;
+        }
+
+        internal VerifiedTransfer(
+            long amount, string accountId, string accountType, string externalId,
+            DateTime? scheduled, string description, string displayDescription,
+            List<string> tags, List<Transfer.Rule> rules, string id, int? fee,
+            string status, List<string> transactionIds, Dictionary<string, object> metadata,
+            DateTime? created, DateTime? updated
+        ) : this(
+            amount, accountId, externalId, scheduled, description, displayDescription,
+            tags, rules, id, fee, status, transactionIds, metadata, created, updated
+        )
+        {
+            AccountType = accountType;
         }
 
         /// <summary>

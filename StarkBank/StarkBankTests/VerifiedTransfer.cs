@@ -26,6 +26,7 @@ namespace StarkBankTests
             Assert.NotNull(transfer.ID);
             Assert.Equal(example.Amount, transfer.Amount);
             Assert.NotNull(transfer.Status);
+            Assert.Contains(transfer.AccountType, new List<string> { "checking", "savings", "salary", "payment" });
             TestUtils.Log(transfer);
 
             Assert.NotEmpty(transfer.Rules);
@@ -39,6 +40,16 @@ namespace StarkBankTests
 
             Transfer getTransfer = Transfer.Get(transfer.ID);
             Assert.Equal(transfer.ID, getTransfer.ID);
+        }
+
+        [Fact]
+        public void AccountTypeIsReturnOnly()
+        {
+            foreach (System.Reflection.ConstructorInfo constructor in typeof(VerifiedTransfer).GetConstructors())
+            {
+                Assert.DoesNotContain(constructor.GetParameters(), parameter => parameter.Name == "accountType");
+            }
+            Assert.Null(typeof(VerifiedTransfer).GetProperty("AccountType").SetMethod);
         }
 
         internal static VerifiedTransfer Example(string accountId)
