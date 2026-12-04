@@ -2748,7 +2748,7 @@ Response response = listen();  // this is the method you made to get the events 
 
 StarkBank.Event parsedEvent = StarkBank.Event.Parse(
     content: response.Content,
-    signature: response.Headers["Digital-Signature"]
+    signature: new Dictionary<string, string>(response.Headers, StringComparer.OrdinalIgnoreCase)["digital-signature"]
 );
 
 if (parsedEvent.Subscription == "transfer") {
