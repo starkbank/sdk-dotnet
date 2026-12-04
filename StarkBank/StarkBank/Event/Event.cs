@@ -245,7 +245,7 @@ namespace StarkBank
         /// Parameters (required):
         /// <list>
         ///     <item>content [string]: response content from request received at user endpoint (not parsed)</item>
-        ///     <item>signature [string]: base-64 digital signature received at response header "Digital-Signature"</item>
+        ///     <item>signature [string]: base-64 digital signature received at response header "digital-signature"</item>
         /// </list>
         /// <br/>
         /// Parameters (optional):
