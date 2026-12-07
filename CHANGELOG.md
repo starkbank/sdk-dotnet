@@ -23,6 +23,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - Missing docstrings on MerchantPurchase, MerchantSession, MerchantCard, MerchantInstallment and their Log resources
 - Invoice.Query docstring: limit has no default and is unlimited when null
 - Deposit.Update docstring: states that the API requires amount and that the parameter is nullable only to keep the signature compatible
+- VerifiedTransfer.AccountType is now return-only: the API rejects it as input (invalidJson), so it is no longer a constructor parameter and the property is get-only, filled only by the response
+- Invoice.Page docstring: limit is between 1 and 100 (the API answers invalidLimit above 100)
 
 ## [2.23.0] - 2026-10-13
 ### Deprecated
