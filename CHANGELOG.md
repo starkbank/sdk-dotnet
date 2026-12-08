@@ -14,6 +14,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 ## [Unreleased]
 ### Added
+- CostCenter resource, with Create, Get, Query, Page, Update and Delete methods, plus CostCenter.User, CostCenter.Rule, CostCenter.Eligible and CostCenterPolicy
 - Pdf method to Deposit.Log
 - VerifiedAccount resource, with Create, Get, Cancel, Query and Page methods, plus VerifiedAccount.Log Get, Query and Page
 - VerifiedTransfer resource, with Create method, reusing Transfer.Rule

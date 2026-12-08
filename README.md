@@ -41,6 +41,7 @@ is as easy as sending a text message to your client!
     - [TaxPayments](#create-tax-payments): Pay taxes
     - [DarfPayments](#create-darf-payment): Pay DARFs
     - [PaymentPreviews](#preview-payment-information-before-executing-the-payment): Preview all sorts of payments
+    - [CostCenters](#create-a-costcenter): Manage the cost centers that approve your payment requests
     - [PaymentRequest](#create-payment-requests-to-be-approved-by-authorized-people-in-a-cost-center): Request a payment approval to a cost center
     - [CorporateHolders](#create-corporateholders): Manage cardholders
     - [CorporateCards](#create-corporatecards): Create virtual and/or physical cards
@@ -1916,6 +1917,118 @@ foreach (StarkBank.PaymentPreview preview in previews)
 
 **Note**: Instead of using PaymentPreview objects, you can also pass each request element in dictionary format
 
+
+## Create a CostCenter
+
+CostCenters group your payment requests. Each one defines who can view and create requests in it,
+the approval rules every request must satisfy before it is paid and an optional policy restricting
+which payment types and receivers are allowed.
+Approving, denying and scheduling payment requests is done exclusively in our web banking.
+
+```c#
+using System;
+using System.Collections.Generic;
+
+StarkBank.CostCenter center = StarkBank.CostCenter.Create(
+    name: "#marketing",
+    selfApproval: false,
+    users: new List<StarkBank.CostCenter.User> {
+        new StarkBank.CostCenter.User(
+            id: "5656565656565656",
+            type: "member",
+            permissions: new List<string> { "view", "request", "schedule" }
+        ),
+        new StarkBank.CostCenter.User(
+            id: "4545454545454545",
+            type: "member",
+            permissions: new List<string> { "view" }
+        )
+    },
+    rules: new List<StarkBank.CostCenter.Rule> {
+        new StarkBank.CostCenter.Rule(
+            name: "Default",
+            amountTrigger: 1,
+            approvalsRequired: 1,
+            eligibles: new List<StarkBank.CostCenter.Eligible> {
+                new StarkBank.CostCenter.Eligible(id: "4545454545454545", type: "member")
+            }
+        )
+    },
+    policy: new StarkBank.CostCenterPolicy(
+        paymentTypes: new List<string> { "transfer", "brcode-payment" },
+        allowedTaxIds: new List<string> { "20.018.183/0001-80" }
+    )
+);
+
+Console.WriteLine(center);
+```
+
+**Note**: At least one rule must have an amountTrigger of 1 cent, so that every request activates at least one rule.
+
+**Note**: Instead of using CostCenter.User, CostCenter.Rule, CostCenter.Eligible and CostCenterPolicy objects, you can also pass the whole cost center, and each of its elements, in dictionary format
+
+## Query CostCenters
+
+You can search for cost centers by name, ids or both.
+Search matches may be spread across pages, so avoid the limit parameter when searching:
+
+```c#
+using System;
+using System.Collections.Generic;
+
+IEnumerable<StarkBank.CostCenter> centers = StarkBank.CostCenter.Query(search: "#marketing");
+
+foreach (StarkBank.CostCenter center in centers) {
+    Console.WriteLine(center);
+}
+```
+
+## Get a CostCenter
+
+You can get a single cost center by its id:
+
+```c#
+using System;
+using System.Collections.Generic;
+
+StarkBank.CostCenter center = StarkBank.CostCenter.Get(
+    id: "5155165527080960",
+    parameters: new Dictionary<string, object> {
+        { "expand", new List<string> { "emailBoxes" } }
+    }
+);
+
+Console.WriteLine(center);
+```
+
+## Update a CostCenter
+
+You can update a cost center by its id. The parameters you do not send are kept unchanged,
+but users and rules replace the whole list and a partial policy clears the restrictions it leaves out:
+
+```c#
+using System;
+using System.Collections.Generic;
+
+StarkBank.CostCenter center = StarkBank.CostCenter.Update(
+    id: "5155165527080960",
+    policy: new StarkBank.CostCenterPolicy(paymentTypes: new List<string> { "transfer", "boleto-payment" })
+);
+
+Console.WriteLine(center);
+```
+
+## Delete a CostCenter
+
+You can delete a cost center by its id. Its pending payment requests are not canceled, so resolve them first:
+
+```c#
+using System;
+
+StarkBank.CostCenter center = StarkBank.CostCenter.Delete("5155165527080960");
+
+Console.WriteLine(center);
+```
 
 ## Create payment requests to be approved by authorized people in a cost center
 
