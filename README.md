@@ -56,6 +56,7 @@ is as easy as sending a text message to your client!
     - [Webhooks](#create-a-webhook-subscription): Configure your webhook endpoints and subscriptions
     - [WebhookEvents](#process-webhook-events): Manage webhook events
     - [WebhookEventAttempts](#query-failed-webhook-event-delivery-attempts-information): Query failed webhook event deliveries
+    - [PublicKeys](#query-stark-bank-public-keys): Query the public keys used by Stark Bank to sign its messages
     - [Workspaces](#create-a-new-workspace): Manage your accounts
     - [Request](#request): Send a custom request to Stark Bank. This can be used to access features that haven't been mapped yet.
 - [Handling errors](#handling-errors)
@@ -2857,6 +2858,25 @@ using System;
 StarkBank.Event.Attempt attempt = Starkbank.Event.Attempt.Get("1616161616161616");
 
 Console.WriteLine(attempt);
+```
+
+## Query Stark Bank public keys
+
+Some of our responses, such as webhook messages, are signed with our private key. You can query the
+public keys used to verify these signatures. They are ordered from newest to oldest: the most recent one
+is currently in use by the API, and older ones can be used to verify older messages.
+
+```c#
+using System;
+using System.Collections.Generic;
+
+IEnumerable<StarkBank.PublicKey> publicKeys = StarkBank.PublicKey.Query(limit: 1);
+
+foreach (StarkBank.PublicKey publicKey in publicKeys)
+{
+    Console.WriteLine(publicKey.Content);
+    Console.WriteLine(publicKey.Created);
+}
 ```
 
 ## Create a new Workspace

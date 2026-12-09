@@ -23,7 +23,7 @@ namespace StarkBank
         public static (string privateKey, string publicKey) Create()
         {
             PrivateKey privateKey = new PrivateKey();
-            PublicKey publicKey = privateKey.publicKey();
+            EllipticCurve.PublicKey publicKey = privateKey.publicKey();
 
             string privateKeyPem = privateKey.toPem();
             string publicKeyPem = publicKey.toPem();
