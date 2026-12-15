@@ -35,6 +35,8 @@ is as easy as sending a text message to your client!
     - [Deposits](#query-deposits): Other cash-ins (static Pix QR Codes, DynamicBrcodes, manual Pix, etc)
     - [Boletos](#create-boletos): Boleto receivables
     - [BoletoHolmes](#investigate-a-boleto): Boleto receivables investigator
+    - [BoletoCustomers](#query-boleto-customers): Payers of your boletos
+    - [BoletoLinks](#create-a-boleto-link): Payer page with all their boletos
     - [BrcodePayments](#pay-a-br-code): Pay Pix QR Codes
     - [BoletoPayments](#pay-a-boleto): Pay Boletos
     - [UtilityPayments](#create-utility-payments): Pay Utility bills (water, light, etc.)
@@ -1159,6 +1161,55 @@ StarkBank.BoletoHolmes.Log log = StarkBank.BoletoHolmes.Log.Get("515516552708096
 
 Console.WriteLine(log);
 ```
+
+## Query boleto customers
+
+Each payer tax ID has one BoletoCustomer in your Workspace. You can search for them using filters.
+
+```c#
+using System;
+using System.Collections.Generic;
+
+IEnumerable<StarkBank.BoletoCustomer> customers = StarkBank.BoletoCustomer.Query(
+    taxID: "012.345.678-90"
+);
+
+foreach(StarkBank.BoletoCustomer customer in customers) {
+    Console.WriteLine(customer);
+}
+```
+
+## Get a boleto customer
+
+To get a single customer by its id, run:
+
+```c#
+using System;
+
+StarkBank.BoletoCustomer customer = StarkBank.BoletoCustomer.Get("5155165527080960");
+
+Console.WriteLine(customer);
+```
+
+## Create a boleto link
+
+A BoletoLink is a page that shows every boleto of one payer. Create it with the id of the payer's BoletoCustomer.
+The link never expires and cannot be revoked, so send it only to the payer.
+Creating a link again for the same customer returns the same id and url.
+
+```c#
+using System;
+using System.Collections.Generic;
+
+StarkBank.BoletoLink link = StarkBank.BoletoLink.Create(
+    customerID: "5155165527080960",
+    emails: new List<string> { "payer@example.com" }
+);
+
+Console.WriteLine(link.Url);
+```
+
+**Note**: The emails parameter is optional. Each call with emails sends the link to each address again.
 
 ## Pay a BR Code
 
