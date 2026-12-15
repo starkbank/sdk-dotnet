@@ -14,6 +14,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 ## [Unreleased]
 ### Added
+- BoletoCustomer resource, with Get, Query and Page methods
+- BoletoLink resource, with Create method
 - PublicKey resource with Query and Page methods
 - Pdf method to Deposit.Log
 - VerifiedAccount resource, with Create, Get, Cancel, Query and Page methods, plus VerifiedAccount.Log Get, Query and Page
