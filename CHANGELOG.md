@@ -13,6 +13,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 
 ## [Unreleased]
+
+## [2.24.0] - 2026-12-15
 ### Added
 - BoletoCustomer resource, with Get, Query and Page methods
 - BoletoLink resource, with Create method
