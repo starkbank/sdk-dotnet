@@ -45,8 +45,7 @@ namespace StarkBankTests
 
         private static string CustomerID()
         {
-            Boleto boleto = Boleto.Create(new List<Boleto>() { BoletoTest.Example() }).First();
-            return BoletoCustomer.Query(limit: 1, taxID: boleto.TaxID).First().ID;
+            return BoletoCustomer.Query(limit: 1).First().ID;
         }
     }
 }

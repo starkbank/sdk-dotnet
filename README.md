@@ -1164,7 +1164,7 @@ Console.WriteLine(log);
 
 ## Query boleto customers
 
-Each payer tax ID has one BoletoCustomer in your Workspace. You can search for them using filters.
+The BoletoCustomer is the payer of your boletos. A BoletoCustomer is created with the first boleto issued to a tax ID and updated with the name and address of the next boletos issued to it. You can search for them using filters.
 
 ```c#
 using System;

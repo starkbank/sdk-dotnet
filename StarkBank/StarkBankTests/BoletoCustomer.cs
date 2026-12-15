@@ -12,11 +12,10 @@ namespace StarkBankTests
         [Fact]
         public void Query()
         {
-            Boleto boleto = Boleto.Create(new List<Boleto>() { BoletoTest.Example() }).First();
-            List<BoletoCustomer> customers = BoletoCustomer.Query(limit: 10, taxID: boleto.TaxID).ToList();
-            Assert.Single(customers);
-            Assert.Equal(boleto.TaxID, customers.First().TaxID);
-            Assert.False(string.IsNullOrEmpty(customers.First().ID));
+            BoletoCustomer first = BoletoCustomer.Query(limit: 3).First();
+            List<BoletoCustomer> customers = BoletoCustomer.Query(limit: 10, taxID: first.TaxID).ToList();
+            Assert.All(customers, customer => Assert.Equal(first.TaxID, customer.TaxID));
+            Assert.Contains(first.ID, customers.Select(customer => customer.ID));
         }
 
         [Fact]
@@ -35,6 +34,11 @@ namespace StarkBankTests
                 }
             }
             Assert.Equal(ids.Count, ids.Distinct().Count());
+
+            BoletoCustomer first = BoletoCustomer.Page(limit: 3).page.First();
+            List<BoletoCustomer> byTaxID = BoletoCustomer.Page(limit: 100, taxID: first.TaxID).page;
+            Assert.All(byTaxID, customer => Assert.Equal(first.TaxID, customer.TaxID));
+            Assert.Contains(first.ID, byTaxID.Select(customer => customer.ID));
         }
 
         [Fact]
@@ -45,6 +49,7 @@ namespace StarkBankTests
             Assert.Equal(customer.ID, got.ID);
             Assert.Equal(customer.Name, got.Name);
             Assert.Equal(customer.TaxID, got.TaxID);
+            Assert.NotNull(got.ChargeCount);
         }
 
         [Fact]

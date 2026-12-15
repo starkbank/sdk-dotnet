@@ -8,8 +8,8 @@ namespace StarkBank
     /// <summary>
     /// BoletoCustomer object
     /// <br/>
-    /// The payer of your boletos. There is one BoletoCustomer per tax ID in each Workspace,
-    /// and every new boleto for that tax ID updates the customer's name and address.
+    /// The payer of your boletos. A BoletoCustomer is created with the first boleto issued to a tax ID
+    /// and updated with the name and address of the next boletos issued to it.
     /// Use its ID to create a BoletoLink.
     /// <br/>
     /// Attributes (return-only):
@@ -21,6 +21,7 @@ namespace StarkBank
     ///     <item>Phone [string]: payer phone, null if unknown. ex: "+5511999999999"</item>
     ///     <item>Tags [list of strings]: list of strings for tagging. ex: ["travel", "food"]</item>
     ///     <item>Address [dictionary of strings]: payer address with the keys streetLine1, streetLine2, district, city, zipCode and stateCode</item>
+    ///     <item>ChargeCount [dictionary of integers]: number of boletos of this customer. Keys: "pending" and "overdue". ex: {"pending": 2, "overdue": 1}</item>
     /// </list>
     /// </summary>
     public partial class BoletoCustomer : Resource
@@ -31,9 +32,10 @@ namespace StarkBank
         public string Phone { get; }
         public List<string> Tags { get; }
         public Dictionary<string, string> Address { get; }
+        public Dictionary<string, int> ChargeCount { get; }
 
         public BoletoCustomer(string id, string name, string taxID, string email, string phone,
-            List<string> tags, Dictionary<string, string> address) : base(id)
+            List<string> tags, Dictionary<string, string> address, Dictionary<string, int> chargeCount) : base(id)
         {
             Name = name;
             TaxID = taxID;
@@ -41,6 +43,7 @@ namespace StarkBank
             Phone = phone;
             Tags = tags;
             Address = address;
+            ChargeCount = chargeCount;
         }
 
         /// <summary>
@@ -165,9 +168,11 @@ namespace StarkBank
             string phone = json.phone;
             List<string> tags = json.tags.ToObject<List<string>>();
             Dictionary<string, string> address = json.address.ToObject<Dictionary<string, string>>();
+            Dictionary<string, int> chargeCount = json.chargeCount.ToObject<Dictionary<string, int>>();
 
             return new BoletoCustomer(
-                id: id, name: name, taxID: taxID, email: email, phone: phone, tags: tags, address: address
+                id: id, name: name, taxID: taxID, email: email, phone: phone, tags: tags, address: address,
+                chargeCount: chargeCount
             );
         }
     }

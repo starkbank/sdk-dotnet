@@ -12,8 +12,8 @@ namespace StarkBank
     /// <br/>
     /// Attributes (return-only):
     /// <list>
-    ///     <item>ID [string]: unique id of the link, 32 lowercase hexadecimal characters. ex: "0123456789abcdef0123456789abcdef"</item>
-    ///     <item>Url [string]: payer page URL. ex: "https://boleto.starkbank.com/boletolink/0123456789abcdef0123456789abcdef"</item>
+    ///     <item>ID [string]: unique id of the link, 32 lowercase hexadecimal characters. ex: "0a1b2c3d4e5f60718293a4b5c6d7e8f9"</item>
+    ///     <item>Url [string]: payer page URL. ex: "https://my-workspace.sandbox.starkbank.com/boletolink/0a1b2c3d4e5f60718293a4b5c6d7e8f9"</item>
     /// </list>
     /// </summary>
     public partial class BoletoLink : Resource
@@ -59,7 +59,7 @@ namespace StarkBank
             return ResourceMaker(response.Json()["sharedlink"]) as BoletoLink;
         }
 
-        // The API rejects null and empty emails, so the key is left out when there is none
+        // The key is left out when no email is given
         internal static Dictionary<string, object> Payload(string customerID, List<string> emails)
         {
             Dictionary<string, object> payload = new Dictionary<string, object> { { "customerId", customerID } };
