@@ -13,6 +13,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 
 ## [Unreleased]
+
+## [2.25.0] - 2026-12-16
 ### Changed
 - starkcore version pinned to 0.4.0
 
