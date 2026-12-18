@@ -13,6 +13,9 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 
 ## [Unreleased]
+### Changed
+- starkcore to v0.5.0, which uses starkbank-ecdsa v2.0.0 (P-256 and P-384 support, hedged RFC 6979 nonces and low-S signatures)
+- starkbank-ecdsa to v2.0.0, whose assembly is renamed to StarkBankEcdsa and no longer strong-named. Projects that also reference starkbank-ecdsa 1.x directly must move to 2.x, or the restore fails with NU1605
 
 ## [2.25.0] - 2026-12-16
 ### Changed
