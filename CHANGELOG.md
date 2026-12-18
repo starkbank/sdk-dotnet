@@ -58,6 +58,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 ### Added
 - CashAmount, CashierBankCode, CashierType, Description and KeyId properties to BrcodePreview
 - webhook event parser for merchant and corporate resources
+### Changed
+- Event.Log is now parsed into MerchantCard.Log, MerchantInstallment.Log, MerchantPurchase.Log, CorporateCard.Log and CorporatePurchase.Log for the merchant-card, merchant-installment, merchant-purchase, corporate-card and corporate-purchase subscriptions, which were returned as raw JSON before. Code that reads these logs as raw JSON must be updated
 
 ## [2.18.0] - 2025-10-15
 ### Changed
