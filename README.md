@@ -141,13 +141,15 @@ computer where it will be used in the new Project creation.
 
 ## 3. Register your user credentials
 
-You can interact directly with our API using two types of users: Projects and Organizations.
+You can interact directly with our API using three types of users: Projects, Organizations and ApiClients.
 
 - **Projects** are workspace-specific users, that is, they are bound to the workspaces they are created in.
 One workspace can have multiple Projects.
 - **Organizations** are general users that control your entire organization.
 They can control all your Workspaces and even create new ones. The Organization is bound to your company's tax ID only.
 Since this user is unique in your entire organization, only one credential can be linked to it.
+- **ApiClients** are users that can act on a single workspace or on your entire organization.
+Set the workspaceID when you want to operate a specific workspace.
 
 
 3.1. To create a Project in Sandbox:
@@ -207,6 +209,24 @@ StarkBank.Organization organization = new StarkBank.Organization(
 StarkBank.Balance.Get(user: Organization.Replace(organization, "4848484848484848"));
 ```
 
+3.3. To use an ApiClient in Sandbox:
+
+3.3.1. Use the ApiClient ID and private key to create the object below:
+
+```c#
+// Use the private key content loaded in the sections above.
+StarkBank.ApiClient apiClient = new StarkBank.ApiClient(
+    environment: "sandbox",
+    id: "5656565656565656",
+    privateKey: privateKeyContent,
+    workspaceID: null  // You only need to set the workspaceID when you are operating a specific workspaceID
+);
+
+// To dynamically use your ApiClient credentials in a specific workspaceID,
+// you can use the ApiClient.Replace() method:
+StarkBank.Balance.Get(user: ApiClient.Replace(apiClient, "4848484848484848"));
+```
+
 NOTE 1: Never hard-code your private key. Get it from an environment variable or an encrypted database.
 
 NOTE 2: We support `'sandbox'` and `'production'` as environments.
@@ -216,9 +236,9 @@ NOTE 3: The credentials you registered in `sandbox` do not exist in `production`
 
 ## 4. Setting up the user
 
-There are two kinds of users that can access our API: **Project** and **Member**.
+There are four kinds of users that can access our API: **Project**, **Organization**, **ApiClient** and **Member**.
 
-- `Project` and `Organization` are designed for integrations and are the ones meant for our SDKs.
+- `Project`, `Organization` and `ApiClient` are designed for integrations and are the ones meant for our SDKs.
 - `Member` is the one you use when you log into our webpage with your e-mail.
 
 There are two ways to inform the user to the SDK:
@@ -226,13 +246,13 @@ There are two ways to inform the user to the SDK:
 4.1 Passing the user as argument in all functions:
 
 ```c#
-StarkBank.Balance balance = StarkBank.Balance.Get(user: project); //or organization
+StarkBank.Balance balance = StarkBank.Balance.Get(user: project); //or organization or apiClient
 ```
 
 4.2 Set it as a default user in the SDK:
 
 ```c#
-StarkBank.Settings.User = project; //or organization
+StarkBank.Settings.User = project; //or organization or apiClient
 
 StarkBank.Balance balance = StarkBank.Balance.Get();
 ```
