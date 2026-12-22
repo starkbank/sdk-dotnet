@@ -40,5 +40,23 @@ namespace StarkBankTests
             );
             return organization;
         }
+
+        public static ApiClient SetDefaultApiClient(string workspaceID = null)
+        {
+            ApiClient apiClient = GetApiClient(workspaceID);
+            Settings.User = apiClient;
+            return apiClient;
+        }
+
+        public static ApiClient GetApiClient(string workspaceID = null)
+        {
+            ApiClient apiClient = new ApiClient(
+                environment: "sandbox",
+                id: Environment.GetEnvironmentVariable("SANDBOX_API_CLIENT_ID"), // "9999999999999999",
+                privateKey: Environment.GetEnvironmentVariable("SANDBOX_API_CLIENT_PRIVATE_KEY"),
+                workspaceID: workspaceID
+            );
+            return apiClient;
+        }
     }
 }
