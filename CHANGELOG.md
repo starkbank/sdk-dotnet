@@ -13,6 +13,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 
 ## [Unreleased]
+### Added
+- CostCenter resource, with Create, Get, Query, Page, Update and Delete methods, plus CostCenter.User, CostCenter.Rule, CostCenter.Eligible and CostCenterPolicy
 
 ## [2.26.0] - 2026-12-18
 ### Changed
