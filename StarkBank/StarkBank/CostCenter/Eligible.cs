@@ -60,7 +60,7 @@ namespace StarkBank
 
             public static List<Eligible> ParseEligibles(dynamic json)
             {
-                if (json is null) return null;
+                if (json == null) return null;
 
                 List<Eligible> eligibles = new List<Eligible>();
 

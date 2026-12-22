@@ -54,11 +54,9 @@ namespace StarkBank
 
         public static CostCenterPolicy ParsePolicy(dynamic json)
         {
-            // The API answers "policy": null when no policy was set.
-            JToken token = json as JToken;
-            if (token == null || token.Type == JTokenType.Null) return null;
+            if (json == null) return null;
 
-            return CostCenterPolicy.ResourceMaker(json);
+            return ResourceMaker(json);
         }
 
         internal static CostCenterPolicy ResourceMaker(dynamic json)

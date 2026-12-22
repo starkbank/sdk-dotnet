@@ -65,7 +65,7 @@ namespace StarkBank
 
             public static List<User> ParseUsers(dynamic json)
             {
-                if (json is null) return null;
+                if (json == null) return null;
 
                 List<User> users = new List<User>();
 

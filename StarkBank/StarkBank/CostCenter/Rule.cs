@@ -51,7 +51,7 @@ namespace StarkBank
 
             public static List<Rule> ParseRules(dynamic json)
             {
-                if (json is null) return null;
+                if (json == null) return null;
 
                 List<Rule> rules = new List<Rule>();
 
